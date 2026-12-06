@@ -38,7 +38,6 @@ export class Opslag {
     return plek;
   }
 
-  /** Verwijdert bakkerijen die niemand gebruikt. Wie de pagina open heeft, blijft staan. */
   ruimOp(nu = Date.now(), ouderDan = WEG_NA): void {
     for (const [code, plek] of this.#plekken) {
       if (plek.kijkers.size === 0 && nu - plek.laatst > ouderDan) this.#plekken.delete(code);

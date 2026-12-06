@@ -27,7 +27,6 @@ const BESTANDEN = new Map([
   ["/fonts/figtree.woff2", pagina("fonts/figtree.woff2", "font/woff2", LANG)],
 ]);
 
-// Het platform zet het adres van de bezoeker als laatste in X-Forwarded-For.
 function bezoeker(req: IncomingMessage): string {
   const hop = String(req.headers["x-forwarded-for"] ?? "").split(",").pop()!.trim();
   return isIP(hop) ? hop : (req.socket.remoteAddress ?? "onbekend");

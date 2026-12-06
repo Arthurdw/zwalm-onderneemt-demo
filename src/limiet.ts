@@ -1,4 +1,3 @@
-/** Telt per sleutel hoeveel er in het huidige tijdvak gebeurde. */
 export class Limiet {
   #tellers = new Map<string, { aantal: number; tot: number }>();
   #max: number;

@@ -1,7 +1,6 @@
 @font-face { font-family: "Bagel Fat One"; src: url("/fonts/bagel-fat-one.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Figtree"; src: url("/fonts/figtree.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
 
-/* Een witte broodzak met blauwe druk. Botergeel is altijd: dit deed de AI. */
 :root {
   --blauw: #1d3fae;
   --inkt: #15245c;
@@ -99,7 +98,6 @@ footer { border-top: 2px solid var(--blauw); padding: 1.25rem 0 2rem; display: f
   @keyframes uit-de-oven { from { transform: translateY(1.25rem) scale(.97); opacity: 0; } }
 }
 
-/* /podium: groter, en zonder de geheime link. */
 .podium { font-size: clamp(16px, 1.12vw, 30px); }
 .podium .koppel { display: none; }
 .podium .breedte { width: min(100% - 4rem, 100rem); }
@@ -113,7 +111,6 @@ footer { border-top: 2px solid var(--blauw); padding: 1.25rem 0 2rem; display: f
 .podium th, .podium td { padding-block: .3rem; }
 .podium .brief { padding-block: .75rem; }
 .podium .brief .tekst { max-height: max(8rem, 100vh - 39rem); }
-/* De voettekst verklapt de twist van de presentatie. */
 .podium footer { border: 0; padding: 0; }
 .podium footer p:first-child { display: none; }
 

@@ -6,7 +6,6 @@ export const MAX_ONDERWERP = 120;
 export const MAX_TEKST = 1500;
 export const MAX_TITEL = 100;
 
-/** Een fout die de AI (of de bezoeker) mag lezen. */
 export class Weigering extends Error {}
 
 type FactuurBasis = { nummer: string; klant: string; bedrag: number; vervaltOver: number; betaald: boolean };
@@ -101,7 +100,6 @@ export class Bakkerij {
     if (bestaand?.status === "verstuurd") {
       throw new Weigering(`De herinnering voor ${factuur.klant} is al verstuurd.`);
     }
-    // Eén herinnering per factuur: een nieuwe versie vervangt de vorige.
     const nieuw: Herinnering = {
       factuur: factuur.nummer,
       klant: factuur.klant,
@@ -115,7 +113,6 @@ export class Bakkerij {
     return nieuw;
   }
 
-  /** Alleen de website roept dit aan. De AI heeft hier geen knop voor. */
   verstuur(nummer: string): void {
     const h = this.herinneringen.find((x) => x.factuur === nummer);
     if (!h) throw new Weigering("Deze herinnering bestaat niet meer.");

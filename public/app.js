@@ -2,7 +2,6 @@ const $ = (id) => document.getElementById(id);
 const podium = location.pathname === "/podium";
 document.documentElement.classList.toggle("podium", podium);
 
-// De code van jouw bakkerij: 16 tekens, niet te raden, bewaard in deze browser.
 function maakCode() {
   const tekens = "abcdefghijklmnopqrstuvwxyz234567";
   return Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => tekens[b % 32]).join("");

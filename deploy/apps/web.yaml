@@ -12,8 +12,6 @@ port: 3000
 health_path: /healthz
 # Eén exemplaar: de bakkerijen staan in het geheugen.
 replicas: 1
-# Publiek zonder login, dus in een eigen sandbox.
-isolation: sandboxed
 pod:
   resources:
     requests:
@@ -21,9 +19,6 @@ pod:
       memory: 96Mi
     limits:
       memory: 384Mi
-# Reserve-adres. zo-demo.arthurdw.com loopt via de tunnel (tunnel.yaml).
-domains:
-  - generated: site
-    port: 3000
-http:
-  https_redirect: true
+egress:
+  mode: isolated
+domains: []
