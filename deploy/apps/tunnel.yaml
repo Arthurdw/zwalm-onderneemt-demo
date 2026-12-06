@@ -3,7 +3,7 @@ version: 1
 source:
   template: cloudflared
   version: "2026.11"
-instances: 1
+replicas: 1
 env:
   TUNNEL_TOKEN:
     external: true
