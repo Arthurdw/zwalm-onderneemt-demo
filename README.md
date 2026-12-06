@@ -6,7 +6,7 @@ Gemaakt als demo voor een presentatie over AI bij de Zwalmse Ondernemers, decemb
 
 ## Zelf proberen
 
-Open [zo-demo.arthurdw.com](https://zo-demo.arthurdw.com), kopieer jouw link en volg de stappen op de pagina. In Claude werkt dit ook met een gratis account.
+Open [zo-demo.arthurdw.com](https://zo-demo.arthurdw.com), kopieer jouw link en volg de stappen op de pagina. Dit werkt in Claude en ChatGPT, ook met een gratis account.
 
 ## Wat de AI kan
 

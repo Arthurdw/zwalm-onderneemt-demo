@@ -112,8 +112,10 @@ footer { border-top: 2px solid var(--blauw); padding: 1.25rem 0 2rem; display: f
 .podium .kolom { gap: 1.25rem; }
 .podium th, .podium td { padding-block: .3rem; }
 .podium .brief { padding-block: .75rem; }
-.podium .brief .tekst { max-height: max(8rem, 100vh - 41.5rem); }
-.podium footer { padding: .6rem 0; }
+.podium .brief .tekst { max-height: max(8rem, 100vh - 39rem); }
+/* De voettekst verklapt de twist van de presentatie. */
+.podium footer { border: 0; padding: 0; }
+.podium footer p:first-child { display: none; }
 
 @media (max-width: 52rem) {
   .koppel { grid-template-columns: minmax(0, 1fr); }

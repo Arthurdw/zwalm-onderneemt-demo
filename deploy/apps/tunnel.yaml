@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=https://a-line.cloud/schemas/iac/v1.json
+version: 1
+# zo-demo.arthurdw.com staat alleen in Cloudflare: de tunnel stuurt het door
+# naar http://web:3000.
+source:
+  template: cloudflared
+  version: "2026.11"
+instances: 1
+env:
+  # Ingesteld in de console, nooit in deze repository.
+  TUNNEL_TOKEN:
+    external: true
+connections:
+  - to: web
+    ports:
+      - port: 3000
+        protocol: tcp
