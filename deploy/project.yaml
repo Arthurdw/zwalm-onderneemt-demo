@@ -4,3 +4,6 @@ name: zo-demo
 display_name: Zwalmse Ondernemers demo
 cluster: germany
 isolated: true
+# Niets mag naar buiten, behalve wat een app zelf toelaat (tunnel.yaml).
+egress:
+  mode: isolated
