@@ -22,9 +22,10 @@ pod:
 domains:
   - generated: site
     port: 3000
-  # Rechtstreeks, niet via de Cloudflare-proxy: die kan AI-verkeer tegenhouden.
-  - domain: zo-demo.arthurdw.com
-    port: 3000
-    dns_target: cname
+  # Toevoegen zodra het domein geverifieerd is. Rechtstreeks, niet via de
+  # Cloudflare-proxy: die kan AI-verkeer tegenhouden.
+  # - domain: zo-demo.arthurdw.com
+  #   port: 3000
+  #   dns_target: cname
 http:
   https_redirect: true
