@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=https://a-line.cloud/schemas/iac/v1.json
+version: 1
+source:
+  git:
+    repo: Arthurdw/zwalm-onderneemt-demo
+    branch: master
+    context: .
+    dockerfile: Dockerfile
+triggers:
+  on: push
+port: 3000
+health_path: /healthz
+# Eén exemplaar: de bakkerijen staan in het geheugen.
+replicas: 1
+pod:
+  resources:
+    requests:
+      cpu: 10m
+      memory: 96Mi
+    limits:
+      memory: 384Mi
+domains:
+  - generated: site
+    port: 3000
+  # Rechtstreeks, niet via de Cloudflare-proxy: die kan AI-verkeer tegenhouden.
+  - domain: zo-demo.arthurdw.com
+    port: 3000
+    dns_target: cname
+http:
+  https_redirect: true

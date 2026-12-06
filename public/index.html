@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bakkerij Jan: laat AI je administratie doen</title>
+  <meta name="description" content="Een verzonnen bakkerij om AI op los te laten. Koppel je eigen AI via MCP en stel een vraag over de facturen.">
+  <meta name="theme-color" content="#1d3fae">
+  <link rel="icon" href="/icoon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/bagel-fat-one.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/stijl.css">
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <header class="zak">
+    <div class="breedte zak-inhoud">
+      <div>
+        <h1>Bakkerij Jan</h1>
+        <p>Een verzonnen bakkerij om AI op los te laten.</p>
+      </div>
+      <button type="button" class="knop-licht" id="opnieuw">Begin opnieuw</button>
+    </div>
+  </header>
+
+  <main class="breedte">
+    <section class="koppel" id="koppel" aria-labelledby="koppel-titel">
+      <div class="koppel-link">
+        <h2 id="koppel-titel">Koppel je eigen AI</h2>
+        <p>Dit is de MCP-link van jouw bakkerij. Alleen jij hebt deze link, en je hoeft nergens een account voor te maken.</p>
+        <div class="veld">
+          <input id="link" type="text" readonly aria-label="Jouw MCP-link" spellcheck="false">
+          <button type="button" id="kopieer">Kopieer</button>
+        </div>
+        <p class="klein">Alles is verzonnen en verdwijnt vanzelf. Zet hier geen echte gegevens van klanten in.</p>
+      </div>
+      <div class="stappen">
+        <h3>In Claude, ook gratis</h3>
+        <ol>
+          <li>Open <a href="https://claude.ai/customize/connectors" target="_blank" rel="noopener">de connectors van Claude</a> op je computer.</li>
+          <li>Kies <b>Add</b> en dan <b>Add custom connector</b>.</li>
+          <li>Plak je link en kies <b>No sign-in</b>.</li>
+          <li>Open een nieuw gesprek en stel de vraag hieronder.</li>
+        </ol>
+        <details>
+          <summary>Ik gebruik ChatGPT</summary>
+          <p>Ga naar <a href="https://chatgpt.com/plugins" target="_blank" rel="noopener">Plugins</a>, klik op de plusknop en kies <b>Add custom MCP server</b>. Volledig werkt dit alleen met ChatGPT Business, Enterprise of Edu. Met Pro kan je AI enkel lezen.</p>
+        </details>
+      </div>
+      <div class="vraag">
+        <p id="vraag">Welke facturen van de bakkerij zijn al meer dan dertig dagen te laat? Zet voor elk een vriendelijke herinnering klaar, en plan in mijn agenda dat ik ze volgende week bel.</p>
+        <button type="button" id="kopieer-vraag">Kopieer de vraag</button>
+      </div>
+    </section>
+
+    <div class="kantoor">
+      <div class="kolom">
+        <section class="facturen" aria-labelledby="facturen-titel">
+          <h2 id="facturen-titel">Facturen</h2>
+          <table>
+            <thead><tr><th>Klant</th><th class="getal">Bedrag</th><th class="vervalt">Vervaldatum</th><th>Status</th></tr></thead>
+            <tbody id="facturen"></tbody>
+          </table>
+        </section>
+
+        <section class="herinneringen" aria-labelledby="herinneringen-titel">
+          <h2 id="herinneringen-titel">Herinneringen</h2>
+          <p class="leeg" id="geen-herinneringen">Nog niets klaargezet. De AI schrijft ze, jij verstuurt ze.</p>
+          <div id="herinneringen" class="brieven"></div>
+        </section>
+      </div>
+      <div class="kolom">
+        <section class="agenda" aria-labelledby="agenda-titel">
+          <h2 id="agenda-titel">Agenda</h2>
+          <ul id="agenda"></ul>
+        </section>
+
+        <section class="logboek" aria-labelledby="logboek-titel">
+          <h2 id="logboek-titel">Wat de AI deed</h2>
+          <p class="leeg" id="leeg-logboek">Nog niets. Stel een vraag.</p>
+          <ol id="logboek" aria-live="polite"></ol>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="breedte">
+    <p>Deze demo is volledig door AI geschreven. <a href="https://github.com/Arthurdw/zwalm-onderneemt-demo">Bekijk de broncode op GitHub</a>. Ze draait op <a href="https://a-line.cloud">A-Line Cloud</a>.</p>
+    <p id="verbinding" role="status"></p>
+  </footer>
+</body>
+</html>

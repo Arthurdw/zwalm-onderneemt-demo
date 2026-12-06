@@ -1,0 +1,22 @@
+{
+  "name": "zwalm-onderneemt-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Een verzonnen bakkerij met een open MCP-server, als demo voor Zwalmse ondernemers",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node src/server.ts",
+    "dev": "node --watch src/server.ts",
+    "check": "tsc --noEmit",
+    "test": "node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}
