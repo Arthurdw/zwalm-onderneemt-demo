@@ -6,7 +6,6 @@ import { Bakkerij, Weigering } from "./bakkerij.ts";
 
 export const MAX_BAKKERIJEN = 1000;
 export const MAX_KIJKERS = 5;
-const RUSTIG_NA = 15 * 60_000;
 const WEG_NA = 24 * 60 * 60_000;
 
 export const CODE = /^[a-z2-7]{16}$/;
@@ -29,7 +28,7 @@ export class Opslag {
   #plek(code: string, nu = Date.now()): Plek {
     let plek = this.#plekken.get(code);
     if (!plek) {
-      if (this.#plekken.size >= this.#max) this.ruimOp(nu, RUSTIG_NA);
+      if (this.#plekken.size >= this.#max) this.#maakPlaats();
       if (this.#plekken.size >= this.#max) throw new Weigering("Het is even te druk in de demo. Probeer het straks opnieuw.");
       plek = { bakkerij: new Bakkerij(new Date(nu)), laatst: nu, kijkers: new Set() };
       this.#plekken.set(code, plek);
@@ -38,9 +37,18 @@ export class Opslag {
     return plek;
   }
 
-  ruimOp(nu = Date.now(), ouderDan = WEG_NA): void {
+  /** Vol: de oudste bakkerij waar niemand naar kijkt, maakt plaats. */
+  #maakPlaats(): void {
+    let oudste: [string, Plek] | undefined;
+    for (const rij of this.#plekken) {
+      if (rij[1].kijkers.size === 0 && (!oudste || rij[1].laatst < oudste[1].laatst)) oudste = rij;
+    }
+    if (oudste) this.#plekken.delete(oudste[0]);
+  }
+
+  ruimOp(nu = Date.now()): void {
     for (const [code, plek] of this.#plekken) {
-      if (plek.kijkers.size === 0 && nu - plek.laatst > ouderDan) this.#plekken.delete(code);
+      if (plek.kijkers.size === 0 && nu - plek.laatst > WEG_NA) this.#plekken.delete(code);
     }
   }
 

@@ -82,15 +82,23 @@ test("de agenda heeft een maximum", () => {
   assert.throws(() => new Bakkerij().planIn("x", "2026-02-31", "10:00", 30), /bestaande datum/);
 });
 
-test("een volle demo gooit nooit een bakkerij weg die in gebruik is", () => {
-  const o = new Opslag(2);
+test("in een volle demo maakt de oudste bakkerij plaats, behalve als iemand ernaar kijkt", () => {
+  const [C, D, E] = ["c", "d", "e"].map((l) => l.repeat(16)) as [string, string, string];
+  const nu = Date.now();
+  const o = new Opslag(3);
   o.kijk(A, () => {});
-  o.open(B);
-  assert.throws(() => o.open("c".repeat(16)), /druk/);
-  const straks = Date.now() + 16 * 60_000;
-  const eigen = o.open("c".repeat(16), straks);
-  assert.ok(eigen);
-  assert.equal(o.aantal, 2);
+  const bekeken = o.open(A, nu - 3000);
+  o.open(B, nu - 1000);
+  const oudste = o.open(C, nu - 2000);
+  const nieuw = o.open(D, nu);
+  assert.equal(o.aantal, 3);
+  assert.equal(o.open(A, nu), bekeken);
+  assert.equal(o.open(D, nu), nieuw);
+  assert.notEqual(o.open(C, nu), oudste);
+
+  const vol = new Opslag(1);
+  vol.kijk(A, () => {});
+  assert.throws(() => vol.open(E), /druk/);
 });
 
 test("foute verzoeken worden netjes geweigerd", async () => {
