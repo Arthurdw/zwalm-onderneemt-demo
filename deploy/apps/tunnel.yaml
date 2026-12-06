@@ -5,8 +5,8 @@ source:
   version: "2026.11"
 replicas: 1
 env:
-  TUNNEL_TOKEN:
-    external: true
+  TUNNEL_TOKEN_FILE: /run/secrets/zo-demo-cloudflare-tunnel-token
+secrets: [zo-demo-tunnel]
 connections:
   - to: web
     ports:
