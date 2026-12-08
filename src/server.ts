@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { createReadStream, existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { isIP } from "node:net";
 import { pathToFileURL } from "node:url";
@@ -26,6 +26,75 @@ const BESTANDEN = new Map([
   ["/fonts/bagel-fat-one.woff2", pagina("fonts/bagel-fat-one.woff2", "font/woff2", LANG)],
   ["/fonts/figtree.woff2", pagina("fonts/figtree.woff2", "font/woff2", LANG)],
 ]);
+
+// De slides van de presentatie. Alleen bestanden die er bij de start staan worden geserveerd,
+// en ze worden gestreamd: de video's zijn te groot om in het geheugen te houden.
+const SOORT: Record<string, string> = {
+  html: "text/html; charset=utf-8",
+  js: "text/javascript; charset=utf-8",
+  css: "text/css; charset=utf-8",
+  woff2: "font/woff2",
+  mp4: "video/mp4",
+  jpg: "image/jpeg",
+};
+type Slide = { pad: URL; grootte: number; type: string; cache: string; etag: string };
+function slides(): Map<string, Slide> {
+  const map = new URL("../public/slides/", import.meta.url);
+  const lijst = new Map<string, Slide>();
+  if (!existsSync(map)) return lijst;
+  for (const naam of readdirSync(map, { recursive: true, encoding: "utf8" })) {
+    const pad = new URL(naam.split("/").map(encodeURIComponent).join("/"), map);
+    const type = SOORT[naam.split(".").pop()!];
+    const st = statSync(pad);
+    if (!type || !st.isFile()) continue;
+    const zwaar = type.startsWith("video/") || type.startsWith("image/") || type.startsWith("font/");
+    lijst.set(`/slides/${naam}`, {
+      pad,
+      grootte: st.size,
+      type,
+      cache: zwaar ? "public, max-age=3600" : "no-cache",
+      etag: `"${st.size.toString(36)}-${Math.trunc(st.mtimeMs).toString(36)}"`,
+    });
+  }
+  const index = lijst.get("/slides/index.html");
+  if (index) lijst.set("/slides/", index);
+  return lijst;
+}
+const SLIDES = slides();
+
+function dienSlide(req: IncomingMessage, res: ServerResponse, b: Slide): void {
+  const kop = { "content-type": b.type, "cache-control": b.cache, etag: b.etag, "accept-ranges": "bytes" };
+  if (req.headers["if-none-match"] === b.etag) {
+    res.writeHead(304, kop);
+    return void res.end();
+  }
+  let van = 0;
+  let tot = b.grootte - 1;
+  const bereik = req.headers.range;
+  if (bereik) {
+    const m = /^bytes=(\d*)-(\d*)$/.exec(bereik);
+    if (m && (m[1] || m[2])) {
+      if (m[1]) {
+        van = Number(m[1]);
+        if (m[2]) tot = Math.min(Number(m[2]), tot);
+      } else van = Math.max(0, b.grootte - Number(m[2]));
+    }
+    if (!m || (!m[1] && !m[2]) || van > tot) {
+      res.writeHead(416, { "content-range": `bytes */${b.grootte}` });
+      return void res.end();
+    }
+  }
+  res.writeHead(bereik ? 206 : 200, {
+    ...kop,
+    "content-length": tot - van + 1,
+    ...(bereik ? { "content-range": `bytes ${van}-${tot}/${b.grootte}` } : {}),
+  });
+  if (req.method === "HEAD") return void res.end();
+  const stroom = createReadStream(b.pad, { start: van, end: tot });
+  stroom.on("error", () => res.destroy());
+  res.on("close", () => stroom.destroy());
+  stroom.pipe(res);
+}
 
 function bezoeker(req: IncomingMessage): string {
   const hop = String(req.headers["x-forwarded-for"] ?? "").split(",").pop()!.trim();
@@ -104,8 +173,17 @@ export function maakServer(opslag = new Opslag()) {
     res.setHeader("referrer-policy", "no-referrer");
     res.setHeader(
       "content-security-policy",
-      "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+      "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
     );
+    // Voor de limiet: een zaal achter één wifi-adres haalt samen veel video's op, en
+    // vaste bestanden kosten niets. Cloudflare houdt ze bovendien in zijn cache.
+    if (pad === "/slides") {
+      res.writeHead(301, { location: "/slides/" });
+      return void res.end();
+    }
+    const slide = SLIDES.get(pad);
+    if (slide && (req.method === "GET" || req.method === "HEAD")) return dienSlide(req, res, slide);
+
     if (!perAdres.mag(bezoeker(req))) return rpcFout(res, 429, "Even rustig aan: te veel vragen per minuut");
 
     const bestand = BESTANDEN.get(pad);

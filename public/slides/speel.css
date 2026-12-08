@@ -1,0 +1,7 @@
+@font-face{font-family:FG;src:url(figtree.woff2);font-weight:300 900}
+html,body{margin:0;height:100%;background:#0f5248;overflow:hidden;font-family:FG,sans-serif}
+#s{position:fixed;inset:0;margin:auto;width:min(100vw,177.78vh);height:min(56.25vw,100vh)}
+#s>*{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+#zw{position:fixed;inset:0;background:#000;z-index:9;display:none}
+#film{position:fixed;inset:0;width:100%;height:100%;background:#000;z-index:8;display:none}
+.op{cursor:none}

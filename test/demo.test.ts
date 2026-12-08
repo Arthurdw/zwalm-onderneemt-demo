@@ -112,3 +112,26 @@ test("foute verzoeken worden netjes geweigerd", async () => {
   assert.equal((await fetch(`${url}/.well-known/oauth-protected-resource`)).status, 404);
   assert.equal((await fetch(`${url}/`)).status, 200);
 });
+
+test("de slides staan op /slides, video's in stukken", async () => {
+  const om = await fetch(`${url}/slides`, { redirect: "manual" });
+  assert.equal(om.status, 301);
+  assert.equal(om.headers.get("location"), "/slides/");
+  const index = await fetch(`${url}/slides/`);
+  assert.equal(index.status, 200);
+  assert.match(await index.text(), /speel\.js/);
+  assert.match(index.headers.get("content-security-policy")!, /media-src 'self'/);
+
+  const heel = await fetch(`${url}/slides/clips/01.mp4`);
+  const grootte = (await heel.arrayBuffer()).byteLength;
+  assert.equal(heel.headers.get("content-type"), "video/mp4");
+  const stuk = await fetch(`${url}/slides/clips/01.mp4`, { headers: { range: "bytes=100-199" } });
+  assert.equal(stuk.status, 206);
+  assert.equal(stuk.headers.get("content-range"), `bytes 100-199/${grootte}`);
+  assert.equal((await stuk.arrayBuffer()).byteLength, 100);
+  const staart = await fetch(`${url}/slides/clips/01.mp4`, { headers: { range: "bytes=-10" } });
+  assert.equal(staart.headers.get("content-range"), `bytes ${grootte - 10}-${grootte - 1}/${grootte}`);
+  assert.equal((await fetch(`${url}/slides/clips/01.mp4`, { headers: { range: `bytes=${grootte}-` } })).status, 416);
+  assert.equal((await fetch(`${url}/slides/../src/server.ts`)).status, 404);
+  assert.equal((await fetch(`${url}/slides/%2e%2e/src/server.ts`)).status, 404);
+});
