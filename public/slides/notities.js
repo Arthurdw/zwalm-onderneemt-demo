@@ -66,9 +66,9 @@ Eén vraag, en alles staat klaar. Maar er is nog niks verstuurd. Dat kan hij nie
 ['2',`**Twee: jij bent verantwoordelijk.** De chatbot van Air Canada beloofde een klant een korting die niet bestond. Air Canada zei: "Dat heeft onze chatbot gezegd, dat waren wij niet." Ze moesten toch betalen. Dus kijk alles na.`],
 ['3',`**Drie: je klanten zien het.** Vorig jaar maakte McDonald's in Nederland een kerstreclame met AI. Na **drie dagen** was die offline, door de kritiek. En je kent ze wel, die affiches voor een eetfestijn.`],
 ['echt',`Je grootste troef als lokale zaak is dat je **echt** bent. Je eigen brood, je eigen gezicht. Dus gebruik AI achter de schermen, niet als het gezicht van je zaak.`],
-['label',`En maak je toch een beeld dat **echt lijkt**, dan moet je van de wet zeggen dat het AI is.`],
 ['4',`**Vier: oplichters gebruiken het ook.** Een perfecte mail van je leverancier met een nieuw rekeningnummer. Of een telefoontje met de stem van je dochter. En sinds de hack bij de containerparken, ook in Zwalm, kennen ze misschien je rijksregisternummer.`],
 ['bel',`Dus vraagt iemand om te betalen? **Bel zelf terug, op een nummer dat je al had.** Altijd.`],
+['label',`En nog dit: maak je zelf een beeld dat **echt lijkt**, dan moet je van de wet zeggen dat het AI is.`],
 ['taak',`Ik geef jullie één taak mee. Zoek morgen eens of er een MCP bestaat voor **je belangrijkste programma**.`],
 ['pauze',`En dan had ik nog een twist beloofd.
 
