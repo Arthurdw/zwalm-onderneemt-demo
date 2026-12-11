@@ -1,5 +1,5 @@
 const N=NOTITIES.length,s=document.getElementById('s'),film=document.getElementById('film'),zw=document.getElementById('zw'),V=new Map();
-const nr=i=>String(i+1).padStart(2,0),IN=i=>`clips/${nr(i)}.mp4`,LUS=i=>`clips/${nr(i)}-loop.mp4`,FOTO=i=>`clips/${nr(i)}.jpg`;
+const nr=i=>String(i+1).padStart(2,0),IN=i=>`clips/${nr(i)}.mp4?v=321bd7a6`,LUS=i=>`clips/${nr(i)}-loop.mp4?v=321bd7a6`,FOTO=i=>`clips/${nr(i)}.jpg?v=321bd7a6`;
 let nu=-1,z=1,beurt=0,start=0,pop=null;
 const pak=u=>{let v=V.get(u);if(!v){v=u.endsWith('jpg')?new Image():document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.loop=u.includes('loop');v.src=u;V.set(u,v);s.prepend(v)}return v};
 // pas naar voren als het eerste beeld er echt staat, zo flitst er niets
